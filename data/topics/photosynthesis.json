@@ -1,0 +1,125 @@
+{
+  "topic": "Photosynthesis",
+  "concepts": [
+    {
+      "id": "c1",
+      "name": "What Plants Need: Inputs and Outputs",
+      "prerequisites": [],
+      "lesson": {
+        "explanation": "Photosynthesis is the process plants, algae and some bacteria use to make their own food using light energy. Plants are called producers or autotrophs because they make their own food instead of eating other living things. Photosynthesis needs three inputs: light energy (usually sunlight), water (H₂O), which the roots absorb from the soil, and carbon dioxide (CO₂), which enters the leaves from the air through tiny pores called stomata. The two outputs are glucose (C₆H₁₂O₆), a sugar the plant uses for energy and growth, and oxygen (O₂), which is released into the air. Almost all the oxygen we breathe and almost all food on Earth can be traced back to photosynthesis.",
+        "example": "A potted plant on a sunny windowsill takes water from the soil through its roots, carbon dioxide from the room's air through its leaves, and light from the sun. It produces sugar to grow new leaves and releases oxygen into the room.",
+        "key_points": [
+          "Inputs: light energy, water and carbon dioxide.",
+          "Outputs: glucose (food) and oxygen.",
+          "Water enters through roots; CO₂ enters leaves through stomata.",
+          "Plants are producers: they make their own food."
+        ]
+      },
+      "simple_explanation": "Think of a leaf as a tiny kitchen. The ingredients are water (delivered by the roots) and carbon dioxide (taken from the air). The stove is sunlight. The meal it cooks is sugar, which the plant eats to grow, and the 'steam' that escapes is oxygen, which we breathe.",
+      "questions": [
+        {"id": "c1_q1", "difficulty": "easy", "question": "Which gas do plants take in from the air for photosynthesis?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "answer_index": 2, "explanation": "Plants absorb carbon dioxide (CO₂) from the air and use it to build sugar."},
+        {"id": "c1_q2", "difficulty": "easy", "question": "Which gas is released as a by-product of photosynthesis?", "options": ["Oxygen", "Carbon dioxide", "Methane", "Nitrogen"], "answer_index": 0, "explanation": "Oxygen is released into the air during photosynthesis."},
+        {"id": "c1_q3", "difficulty": "medium", "question": "How does water usually enter a land plant for photosynthesis?", "options": ["Through the flowers", "Through the stomata only", "Through the bark", "Through the roots"], "answer_index": 3, "explanation": "Roots absorb water from the soil, and it travels up the stem to the leaves."},
+        {"id": "c1_q4", "difficulty": "medium", "question": "Why are plants called producers?", "options": ["They produce seeds", "They make their own food using light energy", "They produce carbon dioxide", "They eat other organisms"], "answer_index": 1, "explanation": "Producers (autotrophs) make their own food; consumers must eat other organisms."},
+        {"id": "c1_q5", "difficulty": "hard", "question": "Through which structures does carbon dioxide mainly enter a leaf?", "options": ["Root hairs", "Chloroplasts", "Stomata", "Xylem"], "answer_index": 2, "explanation": "Stomata are tiny pores, mostly on the underside of leaves, that let CO₂ in and O₂ out."},
+        {"id": "c1_q6", "difficulty": "hard", "question": "What is the main sugar produced by photosynthesis?", "options": ["Sucrose", "Glucose", "Lactose", "Starch"], "answer_index": 1, "explanation": "The direct product is glucose (C₆H₁₂O₆). Plants can later convert it to sucrose or starch."}
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Chloroplasts and Chlorophyll",
+      "prerequisites": ["c1"],
+      "lesson": {
+        "explanation": "Photosynthesis happens inside chloroplasts, small structures (organelles) found mostly in the cells of leaves. Inside each chloroplast are stacks of flat discs called thylakoids; a stack is called a granum. The fluid surrounding the thylakoids is called the stroma. Thylakoid membranes contain chlorophyll, a green pigment that absorbs light. Chlorophyll absorbs mainly red and blue light and reflects green light, which is why leaves look green to us. The absorbed light energy is what powers photosynthesis. Different parts of the chloroplast do different jobs: the thylakoids capture light energy, and the stroma is where sugar is built.",
+        "example": "In autumn, some trees stop making chlorophyll. As the green pigment breaks down, other pigments (yellow and orange carotenoids) that were hidden become visible, so the leaves change colour.",
+        "key_points": [
+          "Photosynthesis takes place in chloroplasts.",
+          "Chlorophyll is a green pigment that absorbs light.",
+          "Chlorophyll absorbs red and blue light and reflects green.",
+          "Thylakoids capture light; the stroma is where sugar is made."
+        ]
+      },
+      "simple_explanation": "A chloroplast is like a solar-powered factory inside the leaf. Chlorophyll is its solar panel: it soaks up red and blue light and bounces green light away, which is why plants look green. The panels sit on stacked discs (thylakoids), and the factory floor around them (stroma) is where sugar is assembled.",
+      "questions": [
+        {"id": "c2_q1", "difficulty": "easy", "question": "In which organelle does photosynthesis take place?", "options": ["Mitochondrion", "Nucleus", "Ribosome", "Chloroplast"], "answer_index": 3, "explanation": "Chloroplasts are the organelles where photosynthesis happens."},
+        {"id": "c2_q2", "difficulty": "easy", "question": "What is the green pigment that absorbs light in plants?", "options": ["Chlorophyll", "Haemoglobin", "Melanin", "Keratin"], "answer_index": 0, "explanation": "Chlorophyll is the green light-absorbing pigment in chloroplasts."},
+        {"id": "c2_q3", "difficulty": "medium", "question": "Why do most leaves appear green?", "options": ["Chlorophyll absorbs green light", "Chlorophyll reflects green light", "Leaves contain green water", "Stomata are green"], "answer_index": 1, "explanation": "Chlorophyll absorbs red and blue light and reflects green, so green light reaches our eyes."},
+        {"id": "c2_q4", "difficulty": "medium", "question": "Which colours of light does chlorophyll absorb most strongly?", "options": ["Green and yellow", "Only white light", "Red and blue", "Infrared only"], "answer_index": 2, "explanation": "Chlorophyll absorbs mainly red and blue wavelengths."},
+        {"id": "c2_q5", "difficulty": "hard", "question": "What are the flattened membrane discs inside a chloroplast called?", "options": ["Thylakoids", "Cristae", "Vacuoles", "Stomata"], "answer_index": 0, "explanation": "Thylakoids are disc-shaped membranes that contain chlorophyll; stacks of them are called grana."},
+        {"id": "c2_q6", "difficulty": "hard", "question": "What is the fluid-filled space around the thylakoids called?", "options": ["Cytoplasm", "Granum", "Matrix", "Stroma"], "answer_index": 3, "explanation": "The stroma surrounds the thylakoids and is where the Calvin cycle builds sugar."}
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Light-Dependent Reactions",
+      "prerequisites": ["c2"],
+      "lesson": {
+        "explanation": "Photosynthesis happens in two stages. The first stage is the light-dependent reactions, which take place in the thylakoid membranes and need light. Chlorophyll absorbs light energy. This energy is used to split water molecules, a process called photolysis: water is broken into oxygen, hydrogen ions and electrons. The oxygen is released as a waste gas — this is where the oxygen we breathe comes from. The captured energy is stored in two energy-carrier molecules: ATP and NADPH. Think of ATP and NADPH as charged batteries. They are passed to the second stage, where their energy is used to build sugar.",
+        "example": "Scientists used water containing a special 'heavy' oxygen isotope and found that the heavy oxygen appeared in the O₂ the plant released. This showed that the oxygen released by plants comes from water, not from carbon dioxide.",
+        "key_points": [
+          "Happens in the thylakoid membranes and requires light.",
+          "Water is split (photolysis), releasing oxygen.",
+          "Light energy is stored in ATP and NADPH.",
+          "ATP and NADPH carry energy to the Calvin cycle."
+        ]
+      },
+      "simple_explanation": "Stage one is the charging station. Sunlight hits the solar panels (chlorophyll), and that energy is used to split water. Splitting water lets oxygen escape into the air, and the energy is saved into small rechargeable batteries called ATP and NADPH. Those charged batteries are carried to stage two.",
+      "questions": [
+        {"id": "c3_q1", "difficulty": "easy", "question": "What do the light-dependent reactions need in order to happen?", "options": ["Darkness", "Light", "Glucose", "Oxygen from the air"], "answer_index": 1, "explanation": "As the name says, the light-dependent reactions require light energy."},
+        {"id": "c3_q2", "difficulty": "easy", "question": "Which molecule is split during the light-dependent reactions?", "options": ["Glucose", "Carbon dioxide", "Water", "Chlorophyll"], "answer_index": 2, "explanation": "Water is split (photolysis), producing oxygen, hydrogen ions and electrons."},
+        {"id": "c3_q3", "difficulty": "medium", "question": "Where do the light-dependent reactions take place?", "options": ["In the thylakoid membranes", "In the stroma", "In the roots", "In the mitochondria"], "answer_index": 0, "explanation": "Chlorophyll is located in the thylakoid membranes, where light is captured."},
+        {"id": "c3_q4", "difficulty": "medium", "question": "Which two energy carriers are made in the light-dependent reactions?", "options": ["Glucose and starch", "CO₂ and O₂", "DNA and RNA", "ATP and NADPH"], "answer_index": 3, "explanation": "Light energy is stored in ATP and NADPH, which power the Calvin cycle."},
+        {"id": "c3_q5", "difficulty": "hard", "question": "The oxygen released during photosynthesis comes from which molecule?", "options": ["Carbon dioxide", "Glucose", "Water", "ATP"], "answer_index": 2, "explanation": "Isotope experiments showed that released O₂ comes from splitting water."},
+        {"id": "c3_q6", "difficulty": "hard", "question": "What is the main purpose of the light-dependent reactions?", "options": ["To build glucose directly from CO₂", "To convert light energy into chemical energy (ATP and NADPH)", "To absorb water from the soil", "To release carbon dioxide"], "answer_index": 1, "explanation": "They capture light energy and store it as chemical energy in ATP and NADPH."}
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "The Calvin Cycle",
+      "prerequisites": ["c3"],
+      "lesson": {
+        "explanation": "The second stage of photosynthesis is the Calvin cycle, also called the light-independent reactions. It takes place in the stroma. It does not use light directly, but it depends on the ATP and NADPH made by the light-dependent reactions, so it normally runs during the day. In the Calvin cycle, carbon dioxide from the air is 'fixed', meaning it is attached to an existing five-carbon molecule. An enzyme called RuBisCO does this job; RuBisCO is thought to be the most abundant protein on Earth. Using energy from ATP and NADPH, the fixed carbon is turned into a three-carbon sugar (G3P). Some G3P is used to build glucose and other molecules, and the rest is recycled so the cycle can continue.",
+        "example": "To build one glucose molecule (6 carbon atoms), the Calvin cycle must fix 6 molecules of CO₂, one carbon from each, using energy from many ATP and NADPH molecules.",
+        "key_points": [
+          "Takes place in the stroma.",
+          "Uses ATP and NADPH from the light-dependent reactions.",
+          "Fixes CO₂ with the help of the enzyme RuBisCO.",
+          "Produces sugar (G3P), which is used to make glucose."
+        ]
+      },
+      "simple_explanation": "Stage two is the assembly line. It takes carbon dioxide from the air and, using the charged batteries (ATP and NADPH) from stage one, snaps carbon atoms together into sugar. A worker enzyme called RuBisCO grabs each CO₂ molecule. The line keeps looping, which is why it is called a cycle.",
+      "questions": [
+        {"id": "c4_q1", "difficulty": "easy", "question": "Where does the Calvin cycle take place?", "options": ["In the thylakoid membranes", "In the stroma", "In the nucleus", "In the stomata"], "answer_index": 1, "explanation": "The Calvin cycle happens in the stroma of the chloroplast."},
+        {"id": "c4_q2", "difficulty": "easy", "question": "Which gas is used up in the Calvin cycle?", "options": ["Oxygen", "Nitrogen", "Water vapour", "Carbon dioxide"], "answer_index": 3, "explanation": "The Calvin cycle fixes carbon dioxide into sugar."},
+        {"id": "c4_q3", "difficulty": "medium", "question": "Which molecules from the light-dependent reactions power the Calvin cycle?", "options": ["ATP and NADPH", "Glucose and oxygen", "Water and chlorophyll", "CO₂ and starch"], "answer_index": 0, "explanation": "The energy stored in ATP and NADPH drives sugar building."},
+        {"id": "c4_q4", "difficulty": "medium", "question": "What does 'carbon fixation' mean?", "options": ["Repairing damaged chloroplasts", "Releasing carbon into the air", "Attaching CO₂ from the air to an organic molecule", "Splitting water"], "answer_index": 2, "explanation": "Carbon fixation turns inorganic CO₂ into part of an organic molecule."},
+        {"id": "c4_q5", "difficulty": "hard", "question": "Which enzyme fixes carbon dioxide in the Calvin cycle?", "options": ["Amylase", "RuBisCO", "ATP synthase", "Pepsin"], "answer_index": 1, "explanation": "RuBisCO attaches CO₂ to a five-carbon molecule at the start of the cycle."},
+        {"id": "c4_q6", "difficulty": "hard", "question": "Why is the Calvin cycle called 'light-independent' even though it usually runs in daytime?", "options": ["It works only in total darkness", "It does not use light directly, but needs ATP and NADPH made using light", "It uses moonlight instead", "It produces its own light"], "answer_index": 1, "explanation": "It doesn't absorb light itself, but it depends on the products of the light-dependent stage."}
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "The Overall Equation and Limiting Factors",
+      "prerequisites": ["c3", "c4"],
+      "lesson": {
+        "explanation": "We can summarise photosynthesis in one balanced equation: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. In words: six carbon dioxide plus six water, using light, make one glucose and six oxygen. The rate (speed) of photosynthesis depends on three main limiting factors: light intensity, carbon dioxide concentration, and temperature. If any one of these is in short supply, it limits the rate, even if the others are plentiful. Temperature matters because photosynthesis uses enzymes: warming up speeds it up, but too much heat damages (denatures) the enzymes and the rate falls. Farmers use this knowledge in greenhouses by adding light, extra CO₂ and keeping a warm temperature.",
+        "example": "A plant in bright light but in a room with very little CO₂ photosynthesises slowly. Adding more light will not help; CO₂ is the limiting factor. Only adding CO₂ will increase the rate.",
+        "key_points": [
+          "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.",
+          "Limiting factors: light intensity, CO₂ concentration, temperature.",
+          "The factor in shortest supply limits the rate.",
+          "Too high a temperature denatures enzymes and lowers the rate."
+        ]
+      },
+      "simple_explanation": "Think of making sandwiches: you need bread, filling and a worker. If you have 100 slices of bread but only 2 fillings, you can make only 2 sandwiches — the filling is the 'limiting factor'. Photosynthesis is the same: light, CO₂ and a suitable temperature are all needed, and whichever is scarcest sets the speed.",
+      "questions": [
+        {"id": "c5_q1", "difficulty": "easy", "question": "Which is NOT a main limiting factor of photosynthesis?", "options": ["Light intensity", "Carbon dioxide concentration", "Temperature", "Soil colour"], "answer_index": 3, "explanation": "The three main limiting factors are light intensity, CO₂ concentration and temperature."},
+        {"id": "c5_q2", "difficulty": "easy", "question": "What are the products of photosynthesis?", "options": ["Glucose and oxygen", "Water and carbon dioxide", "Oxygen and water", "Glucose and carbon dioxide"], "answer_index": 0, "explanation": "The products are glucose (C₆H₁₂O₆) and oxygen (O₂)."},
+        {"id": "c5_q3", "difficulty": "medium", "question": "In the balanced equation, how many molecules of CO₂ are needed to make one glucose molecule?", "options": ["1", "3", "6", "12"], "answer_index": 2, "explanation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Six CO₂ provide the six carbons in glucose."},
+        {"id": "c5_q4", "difficulty": "medium", "question": "A plant has plenty of CO₂ and a good temperature but is in dim light. What is the limiting factor?", "options": ["CO₂", "Light intensity", "Temperature", "Oxygen"], "answer_index": 1, "explanation": "The factor in shortest supply limits the rate; here it is light."},
+        {"id": "c5_q5", "difficulty": "hard", "question": "Why does the rate of photosynthesis drop sharply at very high temperatures (e.g. 50°C)?", "options": ["Light stops reaching the leaf", "CO₂ turns into oxygen", "Chlorophyll turns blue", "Enzymes such as RuBisCO become denatured"], "answer_index": 3, "explanation": "High heat changes the shape of enzymes so they stop working (denaturation)."},
+        {"id": "c5_q6", "difficulty": "hard", "question": "A greenhouse farmer increases light but the growth rate does not change. What is the best next step?", "options": ["Increase light even more", "Remove all water", "Check whether CO₂ or temperature is now limiting and increase it", "Paint the plants green"], "answer_index": 2, "explanation": "Once light is no longer limiting, another factor (CO₂ or temperature) must be limiting the rate."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "topic": "Python Lists and Loops",
+  "concepts": [
+    {
+      "id": "c1",
+      "name": "Creating Lists and Indexing",
+      "prerequisites": [],
+      "lesson": {
+        "explanation": "A list in Python stores many values in one variable, in order. You create a list with square brackets and commas: fruits = ['apple', 'banana', 'mango']. A list can hold numbers, text, or a mix. Each item has a position called an index. Python counts from 0, so the first item is fruits[0], the second is fruits[1], and so on. Negative indexes count from the end: fruits[-1] is the last item. The built-in function len(fruits) tells you how many items the list has. Slicing gives you part of a list: fruits[0:2] returns the items at index 0 and 1 (the end index is not included). Asking for an index that does not exist, such as fruits[10], causes an IndexError.",
+        "example": "marks = [70, 85, 92, 60]\nprint(marks[0])   # 70\nprint(marks[-1])  # 60\nprint(len(marks)) # 4\nprint(marks[1:3]) # [85, 92]",
+        "key_points": [
+          "Create a list with square brackets: [1, 2, 3].",
+          "Indexes start at 0; the last item is at index -1.",
+          "len(list) gives the number of items.",
+          "Slicing list[a:b] includes index a but not index b."
+        ]
+      },
+      "simple_explanation": "A list is like a row of numbered lockers. The first locker is number 0, not 1. To open a locker, write its number in square brackets: lockers[0]. To count the lockers, use len(lockers). Locker -1 is a shortcut for 'the last locker in the row'.",
+      "questions": [
+        {"id": "c1_q1", "difficulty": "easy", "question": "Which line correctly creates a Python list?", "options": ["nums = (1, 2, 3)", "nums = [1, 2, 3]", "nums = {1, 2, 3}", "nums = <1, 2, 3>"], "answer_index": 1, "explanation": "Lists use square brackets. Round brackets make a tuple and curly brackets make a set."},
+        {"id": "c1_q2", "difficulty": "easy", "question": "What is the index of the FIRST item in a Python list?", "options": ["1", "-1", "0", "It depends on the list"], "answer_index": 2, "explanation": "Python indexing starts at 0."},
+        {"id": "c1_q3", "difficulty": "medium", "question": "colors = ['red', 'green', 'blue']. What does colors[-1] return?", "options": ["'blue'", "'red'", "'green'", "An error"], "answer_index": 0, "explanation": "Index -1 refers to the last item, which is 'blue'."},
+        {"id": "c1_q4", "difficulty": "medium", "question": "What does len([4, 8, 15, 16]) return?", "options": ["3", "16", "43", "4"], "answer_index": 3, "explanation": "len counts the items. There are four items."},
+        {"id": "c1_q5", "difficulty": "hard", "question": "nums = [10, 20, 30, 40, 50]. What does nums[1:4] return?", "options": ["[10, 20, 30, 40]", "[20, 30, 40, 50]", "[20, 30, 40]", "[20, 30]"], "answer_index": 2, "explanation": "Slicing includes index 1 and stops before index 4: items at 1, 2, 3 = [20, 30, 40]."},
+        {"id": "c1_q6", "difficulty": "hard", "question": "nums = [1, 2, 3]. What happens when you run print(nums[3])?", "options": ["It prints 3", "It raises an IndexError", "It prints None", "It prints 0"], "answer_index": 1, "explanation": "Valid indexes are 0, 1 and 2. Index 3 does not exist, so Python raises IndexError."}
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Changing Lists: append, insert, remove",
+      "prerequisites": ["c1"],
+      "lesson": {
+        "explanation": "Lists are mutable, which means you can change them after creating them. To change one item, assign to its index: fruits[0] = 'kiwi'. To add an item to the end, use append: fruits.append('grape'). To add an item at a specific position, use insert: fruits.insert(1, 'pear') puts 'pear' at index 1 and shifts the others right. To delete by value, use remove: fruits.remove('banana') deletes the first 'banana' it finds (and raises a ValueError if it is not there). To delete by position, use pop: fruits.pop() removes and returns the last item, while fruits.pop(0) removes the first. You can check if an item exists with the in keyword: 'mango' in fruits gives True or False.",
+        "example": "cart = ['milk', 'eggs']\ncart.append('bread')    # ['milk', 'eggs', 'bread']\ncart.insert(0, 'tea')   # ['tea', 'milk', 'eggs', 'bread']\ncart.remove('eggs')     # ['tea', 'milk', 'bread']\nlast = cart.pop()       # last = 'bread', cart = ['tea', 'milk']",
+        "key_points": [
+          "Lists are mutable: you can change them.",
+          "append(x) adds to the end; insert(i, x) adds at index i.",
+          "remove(x) deletes the first matching value; pop() removes by position.",
+          "x in my_list checks whether x is in the list."
+        ]
+      },
+      "simple_explanation": "Think of a list as a shopping list on paper. append writes a new item at the bottom. insert squeezes an item in at a chosen line. remove crosses out an item by its name. pop tears off the last line and hands it to you. You can keep editing the same paper — that is what 'mutable' means.",
+      "questions": [
+        {"id": "c2_q1", "difficulty": "easy", "question": "Which method adds an item to the END of a list?", "options": ["add()", "insert()", "push()", "append()"], "answer_index": 3, "explanation": "list.append(x) adds x to the end of the list."},
+        {"id": "c2_q2", "difficulty": "easy", "question": "What does it mean that Python lists are 'mutable'?", "options": ["They can be changed after creation", "They cannot be changed", "They can only hold numbers", "They are always sorted"], "answer_index": 0, "explanation": "Mutable means the contents can be changed in place."},
+        {"id": "c2_q3", "difficulty": "medium", "question": "a = [1, 2, 3]; a.insert(0, 9). What is a now?", "options": ["[1, 2, 3, 9]", "[9, 2, 3]", "[9, 1, 2, 3]", "[1, 9, 2, 3]"], "answer_index": 2, "explanation": "insert(0, 9) puts 9 at index 0 and shifts the other items right."},
+        {"id": "c2_q4", "difficulty": "medium", "question": "a = ['x', 'y', 'x']; a.remove('x'). What is a now?", "options": ["['y']", "['y', 'x']", "['x', 'y']", "An error"], "answer_index": 1, "explanation": "remove deletes only the FIRST matching item."},
+        {"id": "c2_q5", "difficulty": "hard", "question": "a = [5, 6, 7]; b = a.pop(). What are a and b?", "options": ["a = [5, 6], b = 7", "a = [6, 7], b = 5", "a = [5, 6, 7], b = 7", "a = [5, 6], b = [7]"], "answer_index": 0, "explanation": "pop() with no argument removes and returns the last item."},
+        {"id": "c2_q6", "difficulty": "hard", "question": "a = [1, 2, 3]; a.remove(4). What happens?", "options": ["Nothing changes, no error", "4 is added to the list", "The last item is removed", "A ValueError is raised"], "answer_index": 3, "explanation": "remove raises ValueError when the value is not in the list."}
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "for Loops over Lists",
+      "prerequisites": ["c1"],
+      "lesson": {
+        "explanation": "A loop repeats code. A for loop goes through the items of a list one at a time: for fruit in fruits: print(fruit). On each repetition (called an iteration), the loop variable fruit holds the next item. The code that repeats must be indented under the for line; Python uses indentation to know what is inside the loop. The loop ends automatically after the last item. If you also need the index, use enumerate: for i, fruit in enumerate(fruits): gives both the position and the item. Loops save you from writing the same line again and again, and they work the same whether the list has 3 items or 3 million.",
+        "example": "names = ['Ali', 'Sara', 'Omar']\nfor name in names:\n    print('Hello', name)\n# Hello Ali\n# Hello Sara\n# Hello Omar",
+        "key_points": [
+          "for item in my_list: repeats once for every item.",
+          "The loop body must be indented.",
+          "Each repetition is called an iteration.",
+          "enumerate(my_list) gives (index, item) pairs."
+        ]
+      },
+      "simple_explanation": "A for loop is like a teacher calling the register: 'For each student in the class, say their name.' The teacher does not write a separate instruction for every student; one instruction is repeated for each name, in order, until the list ends.",
+      "questions": [
+        {"id": "c3_q1", "difficulty": "easy", "question": "What does a for loop do with a list?", "options": ["Sorts the list", "Deletes the list", "Repeats code once for each item in the list", "Prints only the first item"], "answer_index": 2, "explanation": "A for loop visits each item in turn and runs the loop body each time."},
+        {"id": "c3_q2", "difficulty": "easy", "question": "How does Python know which lines are inside a for loop?", "options": ["They are indented under the for line", "They end with a semicolon", "They are inside curly brackets", "They are written in capital letters"], "answer_index": 0, "explanation": "Python uses indentation to mark the loop body."},
+        {"id": "c3_q3", "difficulty": "medium", "question": "How many times does print run?\nfor x in [3, 6, 9, 12]:\n    print(x)", "options": ["3", "12", "1", "4"], "answer_index": 3, "explanation": "The list has 4 items, so the loop body runs 4 times."},
+        {"id": "c3_q4", "difficulty": "medium", "question": "What is printed?\nfor c in ['a', 'b']:\n    print(c * 2)", "options": ["a then b", "aa then bb", "ab ab", "An error"], "answer_index": 1, "explanation": "Multiplying a string by 2 repeats it: 'aa', then 'bb'."},
+        {"id": "c3_q5", "difficulty": "hard", "question": "What does this print?\nfor i, v in enumerate(['x', 'y']):\n    print(i, v)", "options": ["1 x then 2 y", "x 0 then y 1", "0 x then 1 y", "0 then 1"], "answer_index": 2, "explanation": "enumerate starts at 0 and gives (index, item): 0 x, then 1 y."},
+        {"id": "c3_q6", "difficulty": "hard", "question": "What is the value of total after this code?\ntotal = 0\nfor n in [2, 4, 6]:\n    total = total + n", "options": ["12", "6", "0", "246"], "answer_index": 0, "explanation": "total becomes 0+2=2, then 2+4=6, then 6+6=12."}
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "range() and while Loops",
+      "prerequisites": ["c3"],
+      "lesson": {
+        "explanation": "Sometimes you want to repeat code a set number of times rather than over a list. range() creates a sequence of numbers: range(5) gives 0, 1, 2, 3, 4 (it stops BEFORE 5). range(2, 6) gives 2, 3, 4, 5, and range(0, 10, 2) gives 0, 2, 4, 6, 8 (the third number is the step). So for i in range(3): repeats 3 times. A while loop is different: it keeps repeating as long as a condition is True, such as while count < 3:. You must change something inside the loop so the condition eventually becomes False; otherwise you get an infinite loop that never stops. The break statement exits a loop early, and continue skips to the next iteration.",
+        "example": "for i in range(1, 4):\n    print(i)        # 1, 2, 3\n\ncount = 0\nwhile count < 3:\n    print('hi')\n    count = count + 1   # without this line the loop never ends",
+        "key_points": [
+          "range(n) gives 0 to n-1; range(a, b) gives a to b-1.",
+          "range(a, b, step) jumps by step.",
+          "while repeats as long as its condition is True.",
+          "Always update the loop condition to avoid infinite loops."
+        ]
+      },
+      "simple_explanation": "range is like telling someone 'do 10 push-ups': you know the count in advance. A while loop is like 'keep doing push-ups until you are tired': you check a condition each time. If the person never gets tired (the condition never changes), they would go on forever — that is an infinite loop.",
+      "questions": [
+        {"id": "c4_q1", "difficulty": "easy", "question": "Which numbers does range(4) produce?", "options": ["1, 2, 3, 4", "0, 1, 2, 3", "0, 1, 2, 3, 4", "4"], "answer_index": 1, "explanation": "range(4) starts at 0 and stops before 4."},
+        {"id": "c4_q2", "difficulty": "easy", "question": "A while loop keeps running as long as:", "options": ["Its condition is True", "Its condition is False", "The list is not empty", "There is no print statement"], "answer_index": 0, "explanation": "A while loop repeats while its condition evaluates to True."},
+        {"id": "c4_q3", "difficulty": "medium", "question": "What numbers does range(2, 10, 3) produce?", "options": ["2, 5, 8, 11", "3, 6, 9", "2, 3, 4", "2, 5, 8"], "answer_index": 3, "explanation": "Start at 2 and step by 3: 2, 5, 8. 11 is not included because it is not less than 10."},
+        {"id": "c4_q4", "difficulty": "medium", "question": "What does the break statement do inside a loop?", "options": ["Skips to the next iteration", "Pauses the program", "Exits the loop immediately", "Restarts the loop"], "answer_index": 2, "explanation": "break stops the loop completely; continue skips to the next iteration."},
+        {"id": "c4_q5", "difficulty": "hard", "question": "Why does this loop never end?\nx = 0\nwhile x < 5:\n    print(x)", "options": ["x is never increased, so x < 5 stays True", "print cannot be used in loops", "0 is not a valid starting value", "while loops always run forever"], "answer_index": 0, "explanation": "x stays 0 forever, so the condition never becomes False: an infinite loop."},
+        {"id": "c4_q6", "difficulty": "hard", "question": "What is printed?\nfor i in range(5):\n    if i == 2:\n        continue\n    print(i)", "options": ["0 1 2 3 4", "0 1", "2", "0 1 3 4"], "answer_index": 3, "explanation": "continue skips the print when i is 2, so 0, 1, 3, 4 are printed."}
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "Loops with Conditions: Counting, Summing and Filtering",
+      "prerequisites": ["c2", "c4"],
+      "lesson": {
+        "explanation": "Loops become really powerful when combined with if statements and variables that collect results. The accumulator pattern starts a variable before the loop (such as total = 0 or count = 0) and updates it inside the loop. To filter, create an empty list and append only the items that pass a test: if n > 50: passed.append(n). To find the biggest value, keep track of the best one seen so far. Python also has shortcuts: sum(my_list), max(my_list) and min(my_list). A list comprehension writes a filter in one line: [n for n in marks if n >= 50]. Understanding the loop version first makes the shortcut easy to read.",
+        "example": "marks = [45, 78, 90, 30, 66]\npassed = []\nfor m in marks:\n    if m >= 50:\n        passed.append(m)\nprint(passed)        # [78, 90, 66]\nprint(len(passed))   # 3\nprint(sum(marks) / len(marks))  # 61.8 (the average)",
+        "key_points": [
+          "Accumulator: start a variable before the loop and update it inside.",
+          "Filter: start with an empty list and append items that pass a test.",
+          "sum(), max(), min() and len() are useful built-ins.",
+          "List comprehension: [x for x in items if condition]."
+        ]
+      },
+      "simple_explanation": "Imagine checking exam papers one by one. You keep a tally on a sticky note (the accumulator) and put passing papers in a separate pile (the filtered list). The loop is you going through the papers; the if statement is you checking each mark. At the end, the tally and the pile are your answers.",
+      "questions": [
+        {"id": "c5_q1", "difficulty": "easy", "question": "What does sum([1, 2, 3, 4]) return?", "options": ["4", "1234", "10", "24"], "answer_index": 2, "explanation": "sum adds all items: 1 + 2 + 3 + 4 = 10."},
+        {"id": "c5_q2", "difficulty": "easy", "question": "In the accumulator pattern, where should total = 0 be written?", "options": ["Inside the loop", "Before the loop", "After the loop", "Anywhere, it does not matter"], "answer_index": 1, "explanation": "If total = 0 is inside the loop, it would reset on every iteration."},
+        {"id": "c5_q3", "difficulty": "medium", "question": "What is printed?\nevens = []\nfor n in [1, 2, 3, 4, 5, 6]:\n    if n % 2 == 0:\n        evens.append(n)\nprint(evens)", "options": ["[2, 4, 6]", "[1, 3, 5]", "[1, 2, 3, 4, 5, 6]", "3"], "answer_index": 0, "explanation": "n % 2 == 0 is True for even numbers, so 2, 4 and 6 are appended."},
+        {"id": "c5_q4", "difficulty": "medium", "question": "What is the value of count?\ncount = 0\nfor w in ['cat', 'dog', 'cow']:\n    if w.startswith('c'):\n        count += 1", "options": ["0", "1", "3", "2"], "answer_index": 3, "explanation": "'cat' and 'cow' start with 'c', so count is 2."},
+        {"id": "c5_q5", "difficulty": "hard", "question": "What does [x * 2 for x in [1, 2, 3] if x > 1] produce?", "options": ["[2, 4, 6]", "[4, 6]", "[1, 2, 3]", "[2, 3]"], "answer_index": 1, "explanation": "Keep x > 1 (2 and 3), then double them: [4, 6]."},
+        {"id": "c5_q6", "difficulty": "hard", "question": "What is printed?\nbest = 0\nfor n in [3, 9, 4]:\n    if n > best:\n        best = n\nprint(best)", "options": ["4", "3", "16", "9"], "answer_index": 3, "explanation": "best is updated to 3, then 9; 4 is not bigger than 9, so best stays 9."}
+      ]
+    }
+  ]
+}

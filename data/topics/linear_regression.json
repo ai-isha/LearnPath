@@ -1,0 +1,125 @@
+{
+  "topic": "Linear Regression",
+  "concepts": [
+    {
+      "id": "c1",
+      "name": "Variables and Scatter Plots",
+      "prerequisites": [],
+      "lesson": {
+        "explanation": "Linear regression is about relationships between two quantities. The quantity we use to make a prediction is the input, also called the independent variable or feature (we call it x). The quantity we want to predict is the output, also called the dependent variable or target (we call it y). For example, x could be hours studied and y could be exam score. Before building any model, we draw a scatter plot: every data point (x, y) becomes one dot on a graph, with x on the horizontal axis and y on the vertical axis. Looking at the dots tells us a lot. If the dots roughly go up from left to right, y tends to increase when x increases (a positive relationship). If they go down, it is a negative relationship. If they look like a random cloud, there may be no linear relationship at all, and a straight line would be a poor model.",
+        "example": "Five students: (1 hour, 52 marks), (2, 55), (3, 61), (4, 64), (5, 70). On a scatter plot the dots rise from left to right, so study hours and marks have a positive relationship.",
+        "key_points": [
+          "x is the input (independent variable); y is the output we predict (dependent variable).",
+          "A scatter plot shows each (x, y) pair as one dot.",
+          "Dots rising left-to-right = positive relationship; falling = negative.",
+          "A random cloud of dots suggests a straight line will not fit well."
+        ]
+      },
+      "simple_explanation": "Think of a scatter plot like pinning sticky notes on a wall: walk right for the input (hours studied) and climb up for the output (marks). If the notes form an uphill path, more study usually means more marks. Linear regression simply tries to draw the best straight path through those notes.",
+      "questions": [
+        {"id": "c1_q1", "difficulty": "easy", "question": "In linear regression, what do we usually call the variable we want to predict?", "options": ["The dependent variable (y)", "The independent variable (x)", "The slope", "The residual"], "answer_index": 0, "explanation": "The output we predict depends on the input, so it is called the dependent variable, written y."},
+        {"id": "c1_q2", "difficulty": "easy", "question": "What does each dot on a scatter plot represent?", "options": ["The average of all data", "One (x, y) data point", "The regression line", "An error value"], "answer_index": 1, "explanation": "Each dot is a single observation: one x value paired with its y value."},
+        {"id": "c1_q3", "difficulty": "medium", "question": "The dots on a scatter plot fall from the top-left to the bottom-right. What does this suggest?", "options": ["No relationship", "A positive relationship", "A negative relationship", "The data has errors"], "answer_index": 2, "explanation": "When y tends to decrease as x increases, the relationship is negative."},
+        {"id": "c1_q4", "difficulty": "medium", "question": "We want to predict house price from house size. Which is the independent variable?", "options": ["House price", "The number of houses", "The prediction error", "House size"], "answer_index": 3, "explanation": "House size is the input we use to make the prediction, so it is the independent variable x."},
+        {"id": "c1_q5", "difficulty": "hard", "question": "A scatter plot shows the dots forming a clear U-shaped curve. Is a straight-line model a good choice?", "options": ["No, because the relationship is not linear", "Yes, any data can be fit perfectly by a line", "Yes, because there is a relationship", "No, because there are too many dots"], "answer_index": 0, "explanation": "Linear regression fits a straight line. A U-shape is a curved (non-linear) pattern, so a straight line would fit poorly."},
+        {"id": "c1_q6", "difficulty": "hard", "question": "Why should we draw a scatter plot BEFORE fitting a linear regression model?", "options": ["It is required by Python", "To check whether a straight-line relationship looks reasonable", "To calculate the exact slope", "To remove the dependent variable"], "answer_index": 1, "explanation": "A scatter plot lets us visually check if the relationship is roughly linear before trusting a straight-line model."}
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "The Line Equation y = mx + b",
+      "prerequisites": ["c1"],
+      "lesson": {
+        "explanation": "A straight line can be described by the equation y = mx + b. Here m is the slope and b is the intercept. The slope m tells us how much y changes when x increases by 1. If m = 3, every extra unit of x adds 3 to y. A positive slope means the line goes up; a negative slope means it goes down. The intercept b is the value of y when x = 0, which is where the line crosses the vertical axis. In linear regression, the prediction is written as y-hat (ŷ) = mx + b. Machine learning books often write the same thing as ŷ = w·x + b, where w is called a weight. Training a linear regression model simply means finding the best values of m and b for our data.",
+        "example": "Suppose marks = 4 × hours + 48. Then m = 4 and b = 48. A student who studies 0 hours is predicted 48 marks; a student who studies 5 hours is predicted 4 × 5 + 48 = 68 marks.",
+        "key_points": [
+          "y = mx + b: m is the slope, b is the intercept.",
+          "Slope = change in y when x increases by 1.",
+          "Intercept = predicted y when x = 0.",
+          "Training linear regression means finding the best m and b."
+        ]
+      },
+      "simple_explanation": "Imagine a taxi fare: you pay a fixed starting fee (the intercept b) plus a fixed amount per kilometre (the slope m). Fare = m × kilometres + b. If the start fee is 100 and each km costs 30, a 4 km ride costs 30 × 4 + 100 = 220. That is exactly a straight line.",
+      "questions": [
+        {"id": "c2_q1", "difficulty": "easy", "question": "In y = mx + b, what is m called?", "options": ["The intercept", "The residual", "The slope", "The target"], "answer_index": 2, "explanation": "m is the slope: how much y changes for each one-unit increase in x."},
+        {"id": "c2_q2", "difficulty": "easy", "question": "In y = mx + b, what does b represent?", "options": ["The value of y when x = 0", "The value of x when y = 0", "The number of data points", "The average error"], "answer_index": 0, "explanation": "When x = 0, mx = 0, so y = b. That is the intercept."},
+        {"id": "c2_q3", "difficulty": "medium", "question": "For the line y = 2x + 5, what is y when x = 3?", "options": ["10", "13", "16", "11"], "answer_index": 3, "explanation": "y = 2 × 3 + 5 = 6 + 5 = 11."},
+        {"id": "c2_q4", "difficulty": "medium", "question": "A line has slope -4. What happens to y when x increases by 1?", "options": ["y increases by 4", "y decreases by 4", "y stays the same", "y becomes -4"], "answer_index": 1, "explanation": "The slope is the change in y per unit of x. A slope of -4 means y goes down by 4."},
+        {"id": "c2_q5", "difficulty": "hard", "question": "A line passes through the points (1, 5) and (3, 11). What is its slope?", "options": ["2", "6", "3", "8"], "answer_index": 2, "explanation": "Slope = (11 - 5) / (3 - 1) = 6 / 2 = 3."},
+        {"id": "c2_q6", "difficulty": "hard", "question": "A line passes through (1, 5) and (3, 11). What is its intercept b?", "options": ["2", "5", "3", "-1"], "answer_index": 0, "explanation": "Slope is 3. Using y = 3x + b at (1, 5): 5 = 3 + b, so b = 2."}
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Residuals and Errors",
+      "prerequisites": ["c2"],
+      "lesson": {
+        "explanation": "Real data never sits perfectly on a line. For each data point, the model makes a prediction ŷ, but the true value y is usually a little different. The difference is called the residual (or error): residual = y - ŷ, that is, actual minus predicted. A positive residual means the real point is above the line (the model predicted too low). A negative residual means the point is below the line (the model predicted too high). A residual of zero means the prediction was exactly right. Residuals tell us how wrong the model is for each point. A good line has residuals that are small and scattered randomly around zero, not all positive or all negative.",
+        "example": "The model is ŷ = 4x + 48. A student studied 3 hours and scored 61. Prediction: 4 × 3 + 48 = 60. Residual = 61 - 60 = +1, so the real score is 1 mark above the line.",
+        "key_points": [
+          "Residual = actual y minus predicted ŷ.",
+          "Positive residual: point is above the line (prediction too low).",
+          "Negative residual: point is below the line (prediction too high).",
+          "Good models have small residuals scattered around zero."
+        ]
+      },
+      "simple_explanation": "A residual is like the gap between a weather forecast and the real temperature. If the forecast said 30°C and it was actually 32°C, the residual is 32 - 30 = +2: the forecast was 2 degrees too low. Each data point has its own little gap from the line.",
+      "questions": [
+        {"id": "c3_q1", "difficulty": "easy", "question": "How is a residual calculated?", "options": ["Predicted value minus slope", "Actual value minus predicted value", "Slope times intercept", "Actual value plus predicted value"], "answer_index": 1, "explanation": "Residual = y - ŷ, the actual value minus the predicted value."},
+        {"id": "c3_q2", "difficulty": "easy", "question": "What does a residual of 0 mean?", "options": ["The model failed", "The data point is missing", "The prediction was exactly correct", "The slope is zero"], "answer_index": 2, "explanation": "If actual and predicted are equal, their difference is 0: a perfect prediction for that point."},
+        {"id": "c3_q3", "difficulty": "medium", "question": "Actual y = 20, predicted ŷ = 23. What is the residual?", "options": ["-3", "3", "43", "0"], "answer_index": 0, "explanation": "Residual = 20 - 23 = -3. The model predicted too high."},
+        {"id": "c3_q4", "difficulty": "medium", "question": "A data point lies ABOVE the regression line. Its residual is:", "options": ["Always zero", "Negative", "Equal to the slope", "Positive"], "answer_index": 3, "explanation": "Above the line means the actual y is bigger than ŷ, so y - ŷ is positive."},
+        {"id": "c3_q5", "difficulty": "hard", "question": "Model ŷ = 2x + 1. Data point (4, 7). What is the residual?", "options": ["2", "-2", "0", "9"], "answer_index": 1, "explanation": "ŷ = 2 × 4 + 1 = 9. Residual = 7 - 9 = -2."},
+        {"id": "c3_q6", "difficulty": "hard", "question": "Why is simply ADDING all residuals a bad way to measure total error?", "options": ["Residuals are always positive", "Addition is too slow", "Positive and negative residuals cancel out", "Residuals cannot be added"], "answer_index": 2, "explanation": "A +5 and a -5 add up to 0, hiding two large errors. That is why we square residuals first."}
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "Least Squares and Mean Squared Error",
+      "prerequisites": ["c3"],
+      "lesson": {
+        "explanation": "To find the best line, we need one number that measures how bad a line is overall. We cannot just add residuals because positive and negative ones cancel. Instead we square each residual (squares are never negative, and big errors are punished more), then take the average. This is the Mean Squared Error: MSE = (1/n) × Σ (y - ŷ)². The least squares method chooses the slope m and intercept b that make the sum of squared residuals as small as possible. For one input variable there is a direct formula: m = Σ(x - x̄)(y - ȳ) / Σ(x - x̄)², and b = ȳ - m·x̄, where x̄ and ȳ are the averages. Another way to find m and b is gradient descent, which starts with a guess and repeatedly nudges m and b in the direction that reduces MSE.",
+        "example": "Three points with residuals 1, -2 and 1. Squared: 1, 4, 1. MSE = (1 + 4 + 1) / 3 = 2. A different line with residuals 2, -2, 2 has MSE = (4 + 4 + 4) / 3 = 4, so the first line is better.",
+        "key_points": [
+          "Square each residual so errors cannot cancel and big errors count more.",
+          "MSE = average of the squared residuals.",
+          "Least squares picks the m and b with the smallest squared error.",
+          "Gradient descent is an alternative that improves m and b step by step."
+        ]
+      },
+      "simple_explanation": "Imagine many lines are competing to be 'the best'. Each line gets a penalty score: for every point, measure the gap to the line, square it, and average all those squares. The line with the smallest penalty wins. Squaring makes a gap of 4 cost 16 while a gap of 1 costs only 1, so the winning line avoids big misses.",
+      "questions": [
+        {"id": "c4_q1", "difficulty": "easy", "question": "What does MSE stand for?", "options": ["Mean Squared Error", "Maximum Slope Estimate", "Minimum Sample Error", "Model Selection Equation"], "answer_index": 0, "explanation": "MSE is the Mean Squared Error: the average of the squared residuals."},
+        {"id": "c4_q2", "difficulty": "easy", "question": "In least squares, we choose the line that makes what as small as possible?", "options": ["The slope", "The number of points", "The intercept", "The sum of squared residuals"], "answer_index": 3, "explanation": "Least squares minimises the sum of squared residuals."},
+        {"id": "c4_q3", "difficulty": "medium", "question": "Residuals are 2, -1 and -1. What is the MSE?", "options": ["0", "2", "6", "4/3"], "answer_index": 1, "explanation": "Squares: 4, 1, 1. Sum = 6. MSE = 6 / 3 = 2."},
+        {"id": "c4_q4", "difficulty": "medium", "question": "Why do we square residuals in MSE?", "options": ["To make the numbers smaller", "To make negative errors count more", "So errors cannot cancel and large errors are penalised more", "Because Python requires it"], "answer_index": 2, "explanation": "Squares are never negative, so errors cannot cancel, and a big error grows much bigger when squared."},
+        {"id": "c4_q5", "difficulty": "hard", "question": "Data: x = [1, 2, 3], y = [2, 4, 6]. Using least squares, what is the slope m?", "options": ["1", "4", "3", "2"], "answer_index": 3, "explanation": "x̄ = 2, ȳ = 4. Σ(x-x̄)(y-ȳ) = (-1)(-2) + 0 + (1)(2) = 4. Σ(x-x̄)² = 1 + 0 + 1 = 2. m = 4 / 2 = 2."},
+        {"id": "c4_q6", "difficulty": "hard", "question": "What does gradient descent do when fitting linear regression?", "options": ["Repeatedly adjusts m and b in the direction that lowers the error", "Removes data points with large residuals", "Draws the scatter plot automatically", "Sets the slope to zero"], "answer_index": 0, "explanation": "Gradient descent starts with a guess and takes small steps that reduce the MSE until it stops improving."}
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "Making Predictions and R-squared",
+      "prerequisites": ["c4"],
+      "lesson": {
+        "explanation": "Once the best m and b are found, the model can predict y for any new x using ŷ = mx + b. We also need to know how good the model is. R-squared (R²) measures how much of the variation in y the model explains. R² = 1 - (SS_res / SS_tot), where SS_res is the sum of squared residuals of our line and SS_tot is the sum of squared differences between each y and the average ȳ. R² = 1 means a perfect fit; R² = 0 means the line is no better than always predicting the average. Be careful with extrapolation: predicting far outside the range of x values we trained on is risky because the straight-line pattern may not continue there. Also remember that a strong relationship does not prove that x causes y.",
+        "example": "Model: marks = 4 × hours + 48. For 6 hours the prediction is 4 × 6 + 48 = 72. If SS_res = 20 and SS_tot = 100, then R² = 1 - 20/100 = 0.80, meaning the model explains 80% of the variation in marks.",
+        "key_points": [
+          "Predict new values with ŷ = mx + b.",
+          "R² = 1 - SS_res / SS_tot; closer to 1 is better.",
+          "Extrapolating far beyond the training data is risky.",
+          "Correlation is not causation."
+        ]
+      },
+      "simple_explanation": "R² is like a grade for the line. Imagine guessing every student's mark as the class average — that is the 'lazy guess'. R² tells you what fraction of the lazy guess's error your line removes. R² = 0.8 means your line removed 80% of that error. 1.0 is perfect; 0 means you did no better than the lazy guess.",
+      "questions": [
+        {"id": "c5_q1", "difficulty": "easy", "question": "The model is ŷ = 3x + 10. What is the prediction when x = 4?", "options": ["17", "22", "34", "12"], "answer_index": 1, "explanation": "ŷ = 3 × 4 + 10 = 12 + 10 = 22."},
+        {"id": "c5_q2", "difficulty": "easy", "question": "What does an R² value of 1 mean?", "options": ["The model is useless", "The slope is 1", "The model fits the data perfectly", "There is one data point"], "answer_index": 2, "explanation": "R² = 1 means all variation in y is explained: every point lies on the line."},
+        {"id": "c5_q3", "difficulty": "medium", "question": "SS_res = 30 and SS_tot = 120. What is R²?", "options": ["0.75", "0.25", "4", "90"], "answer_index": 0, "explanation": "R² = 1 - 30/120 = 1 - 0.25 = 0.75."},
+        {"id": "c5_q4", "difficulty": "medium", "question": "A model was trained on houses of 50 to 200 square metres. Why is predicting the price of a 2,000 m² house risky?", "options": ["Because R² is always 0 there", "Because the formula cannot accept large numbers", "Because the slope changes automatically", "Because it is extrapolation far outside the training data"], "answer_index": 3, "explanation": "The linear pattern was only observed between 50 and 200 m². It may not hold far outside that range."},
+        {"id": "c5_q5", "difficulty": "hard", "question": "An R² of 0 means:", "options": ["The model predicts perfectly", "The model is no better than always predicting the mean of y", "All residuals are zero", "The slope is negative"], "answer_index": 1, "explanation": "If SS_res = SS_tot, then R² = 0: the line explains no more variation than the plain average does."},
+        {"id": "c5_q6", "difficulty": "hard", "question": "Ice-cream sales and drowning incidents have a strong positive linear relationship. What is the correct conclusion?", "options": ["Ice cream causes drowning", "Drowning causes ice-cream sales", "The data must be wrong", "They are related, possibly through a third factor like hot weather, but this does not prove causation"], "answer_index": 3, "explanation": "Correlation is not causation. Hot weather increases both swimming and ice-cream sales."}
+      ]
+    }
+  ]
+}
