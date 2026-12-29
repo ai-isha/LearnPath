@@ -28,7 +28,8 @@ def slugify(text):
     return slug or "unnamed"
 
 
-def progress_path(student, topic, folder=PROGRESS_DIR):
+def progress_path(student, topic, folder=None):
+    folder = PROGRESS_DIR if folder is None else folder
     return Path(folder) / f"{slugify(student)}__{slugify(topic)}.json"
 
 
@@ -42,7 +43,7 @@ def new_progress(student, topic, concepts, p_init):
     }
 
 
-def load_progress(student, topic, concepts, p_init, folder=PROGRESS_DIR):
+def load_progress(student, topic, concepts, p_init, folder=None):
     """Load saved progress, or start fresh if missing / unreadable."""
     path = progress_path(student, topic, folder)
     try:
@@ -56,7 +57,7 @@ def load_progress(student, topic, concepts, p_init, folder=PROGRESS_DIR):
         return new_progress(student, topic, concepts, p_init)
 
 
-def save_progress(progress, folder=PROGRESS_DIR):
+def save_progress(progress, folder=None):
     path = progress_path(progress["student"], progress["topic"], folder)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(progress, indent=2), encoding="utf-8")
