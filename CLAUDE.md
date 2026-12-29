@@ -42,12 +42,13 @@ docs/                   Report, slides, viva Q&A, learning guide
 ```
 
 ## Commands
+Run the app, run tests, regenerate experiment results, regenerate report + slides:
 ```bash
 source .venv/bin/activate
-streamlit run app.py                     # run the app
-pytest -q                                # run tests
-python experiments/bkt_experiment.py     # regenerate experiment results
-python scripts/build_docs.py             # regenerate report + slides
+streamlit run app.py
+pytest -q
+python experiments/bkt_experiment.py
+python scripts/build_docs.py
 ```
 
 ## Conventions

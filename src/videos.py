@@ -48,7 +48,12 @@ def get_model():
     if _model is None and not _model_failed:
         try:
             from sentence_transformers import SentenceTransformer
-            _model = SentenceTransformer(MODEL_NAME)
+            try:
+                # Use the copy already on disk (fast, works offline).
+                _model = SentenceTransformer(MODEL_NAME, local_files_only=True)
+            except Exception:
+                # First run: download the model (~90 MB) once.
+                _model = SentenceTransformer(MODEL_NAME)
         except Exception:
             _model_failed = True
     return _model

@@ -5,3 +5,7 @@ __pycache__/
 .env
 data/progress/*.json
 .DS_Store
+
+# Editor / AI-assistant tooling
+.agents/
+.claude/

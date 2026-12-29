@@ -31,10 +31,11 @@ pip install -r requirements.txt
 Windows: `py -3.11 -m venv .venv` then `.venv\Scripts\activate`.
 
 ### Optional: Gemini API key (only needed for new topics)
+Copy the example file, open `.env` and paste your key from
+https://aistudio.google.com/apikey. The check script prints OK if the key works.
 ```bash
 cp .env.example .env
-# open .env and paste your key from https://aistudio.google.com/apikey
-python scripts/check_gemini.py      # prints OK if the key works
+python scripts/check_gemini.py
 ```
 
 ## Run
@@ -47,10 +48,13 @@ Open http://localhost:8501. On the very first run the sentence-similarity model
 automatically falls back to word overlap.
 
 ## Tests and experiment
+In order: run the 47 tests (including headless UI tests), re-run the
+simulated-student experiment (writes to `results/`), and rebuild
+`docs/PROJECT_REPORT.docx` and `docs/PRESENTATION.pptx` from those results.
 ```bash
-pytest -q                               # 47 tests, including headless UI tests
-python experiments/bkt_experiment.py    # simulated-student experiment -> results/
-python scripts/build_docs.py            # rebuilds docs/PROJECT_REPORT.docx + PRESENTATION.pptx
+pytest -q
+python experiments/bkt_experiment.py
+python scripts/build_docs.py
 ```
 
 ## Experiment results (from `results/experiment_metrics.json`)

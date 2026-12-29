@@ -18,10 +18,10 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Inches, Pt, RGBColor
+from docx.shared import Inches, Pt
 from pptx import Presentation
 from pptx.dml.color import RGBColor as PptxRGB
-from pptx.util import Emu, Inches as PI, Pt as PPt
+from pptx.util import Inches as PI, Pt as PPt
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -460,7 +460,7 @@ def build_slides(m, test_summary):
         w_px, h_px = Image.open(path).size
         max_w, max_h = 12.3, 6.2
         scale = min(max_w / w_px, max_h / h_px)
-        w_in, h_in = w_px * scale, h_px * scale
+        w_in = w_px * scale
         picture(sl, path, (13.333 - w_in) / 2, 1.15, w=w_in)
 
     # 12. Reliability & testing
