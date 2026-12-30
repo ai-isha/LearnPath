@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
 URL = "http://localhost:8599"
 STUDENT = "Screenshot Demo"
-TOPIC = json.loads((ROOT / "data/topics/linear_regression.json").read_text())
+TOPIC = json.loads((ROOT / "data/topics/linear_regression.json").read_text(encoding="utf-8"))
 
 
 def find_question(page):

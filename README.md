@@ -20,7 +20,7 @@ Demo topics (work fully offline): **Linear Regression**, **Photosynthesis**,
 - Progress dashboard (Plotly) and JSON progress files per student and topic
 - Works without internet or an API key for the three demo topics
 
-## Installation (macOS / Linux)
+## Installation on macOS / Linux
 Requires **Python 3.11**.
 ```bash
 cd LearnPath
@@ -28,7 +28,6 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-Windows: `py -3.11 -m venv .venv` then `.venv\Scripts\activate`.
 
 ### Optional: Gemini API key (only needed for new topics)
 Copy the example file, open `.env` and paste your key from
@@ -38,7 +37,38 @@ cp .env.example .env
 python scripts/check_gemini.py
 ```
 
-## Run
+## Installation and running on Windows
+1. Install **Python 3.11** from https://www.python.org/downloads/ and tick
+   **"Add python.exe to PATH"** on the first installer screen.
+2. Install **Git** from https://git-scm.com/download/win.
+3. Open **PowerShell** and run these lines one at a time:
+```powershell
+git clone -b learnpath-project https://github.com/ai-isha/LearnPath.git
+cd LearnPath
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install --upgrade pip
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+The install needs about 2 GB of free disk space (mostly PyTorch, used by the
+video matcher) and can take several minutes. These commands call the project's Python directly, so you
+never need `Activate.ps1` and PowerShell's script-blocking policy can't get in the way.
+
+Optional Gemini key on Windows:
+```powershell
+copy .env.example .env
+notepad .env
+.venv\Scripts\python scripts\check_gemini.py
+```
+
+Tests and experiment on Windows:
+```powershell
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python experiments\bkt_experiment.py
+.venv\Scripts\python scripts\build_docs.py
+```
+
+## Run (macOS / Linux)
 ```bash
 source .venv/bin/activate
 streamlit run app.py
@@ -47,7 +77,7 @@ Open http://localhost:8501. On the very first run the sentence-similarity model
 (~90 MB) downloads in the background. Without internet, video matching
 automatically falls back to word overlap.
 
-## Tests and experiment
+## Tests and experiment (macOS / Linux)
 In order: run the 47 tests (including headless UI tests), re-run the
 simulated-student experiment (writes to `results/`), and rebuild
 `docs/PROJECT_REPORT.docx` and `docs/PRESENTATION.pptx` from those results.

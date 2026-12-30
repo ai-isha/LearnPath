@@ -65,7 +65,7 @@ def test_quiz_updates_mastery_saves_json_and_unlocks_next(app, tmp_path):
     assert mastery == pytest.approx(0.6, abs=1e-3)
 
     # Progress is written to JSON.
-    saved = json.loads((tmp_path / "quiz_tester__linear_regression.json").read_text())
+    saved = json.loads((tmp_path / "quiz_tester__linear_regression.json").read_text(encoding="utf-8"))
     assert len(saved["history"]) == 1 and saved["history"][0]["correct"] is True
 
     # Second question at P(L)=0.6 must be medium; a correct answer -> mastered.

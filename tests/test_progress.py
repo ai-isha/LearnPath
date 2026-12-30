@@ -23,6 +23,6 @@ def test_save_and_load_roundtrip(tmp_path):
 def test_missing_or_corrupt_file_starts_fresh(tmp_path):
     fresh = progress.load_progress("Sara", "X", CONCEPTS, 0.2, folder=tmp_path)
     assert fresh["history"] == [] and fresh["mastery"] == {"c1": 0.2, "c2": 0.2}
-    progress.progress_path("Sara", "X", tmp_path).write_text("{not json")
+    progress.progress_path("Sara", "X", tmp_path).write_text("{not json", encoding="utf-8")
     again = progress.load_progress("Sara", "X", CONCEPTS, 0.2, folder=tmp_path)
     assert again["history"] == []

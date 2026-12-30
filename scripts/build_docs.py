@@ -39,15 +39,16 @@ def run_tests():
     out = proc.stdout.strip().splitlines()
     summary = next((l for l in reversed(out) if re.search(r"\d+ (passed|failed)", l)), "no summary")
     (RESULTS / "test_summary.txt").write_text(
-        f"Command: python -m pytest -q\nDate: {date.today()}\nResult: {summary}\n")
+        f"Command: python -m pytest -q\nDate: {date.today()}\nResult: {summary}\n",
+        encoding="utf-8")
     counts = {}
     for f in sorted((ROOT / "tests").glob("test_*.py")):
-        counts[f.name] = len(re.findall(r"^def test_", f.read_text(), flags=re.M))
+        counts[f.name] = len(re.findall(r"^def test_", f.read_text(encoding="utf-8"), flags=re.M))
     return summary, counts, proc.returncode == 0
 
 
 def load_metrics():
-    return json.loads((RESULTS / "experiment_metrics.json").read_text())
+    return json.loads((RESULTS / "experiment_metrics.json").read_text(encoding="utf-8"))
 
 
 def cropped(name, max_height=None):

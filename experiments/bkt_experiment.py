@@ -158,7 +158,7 @@ def main():
         "avg_question_truly_learned": round(float(np.mean(learned)), 2) if learned else None,
         "test_overall_correct_rate": round(float(test.mean()), 4),
     }
-    (RESULTS / "experiment_metrics.json").write_text(json.dumps(results, indent=2))
+    (RESULTS / "experiment_metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
 
     make_plots(results, fitted_mastery, test, test_states)
