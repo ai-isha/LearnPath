@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()  # reads GEMINI_API_KEY / GEMINI_MODEL from a .env file if present
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL =  "gemini-3.5-flash-lite"
 TIMEOUT_MS = 60_000  # give up after 60 seconds
 
 
